@@ -1,0 +1,76 @@
+@use '../../styles/_tokens.scss' as *;
+
+.stepper {
+  width: 100%;
+  background: #f4f6ff;
+  border-bottom: 1px solid #e7ebff;
+  /* evita que el contenido toque los bordes en mobile */
+  padding: 10px 12px;
+  /* centra visualmente dentro del contenedor global */
+  display: flex;
+  justify-content: center;
+
+  &__wrap {
+    max-width: $container;
+    width: 100%;
+    padding: 0 $container-padding;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /*permite que los pasos bajen si no entran */
+    flex-wrap: wrap;
+    justify-content: center; /* centrado real cuando hay wrap */
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap; /* en desktop se mantiene en una línea */
+  }
+
+  &__badge {
+    display: inline-grid;
+    place-items: center;
+    width: 22px; height: 22px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 700;
+    color: #5463e7;
+    border: 1.8px solid #cdd2ff;
+    background: #fff;
+
+    &.is-active {
+      background: #5463e7;
+      color: #fff;
+      border-color: #5463e7;
+      box-shadow: 0 2px 10px rgba(84,99,231,.3);
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+    color: #6b7280;
+    &.is-current { color: #0f172a; font-weight: 700; }
+  }
+
+  &__dots {
+    letter-spacing: 4px;
+    color: #c7cbe0;
+    user-select: none;
+  }
+
+  /* ======= Breakpoints ======= */
+  @media (max-width: 768px) {
+    &__wrap { gap: 10px; }
+    &__label { font-size: 13px; }
+    &__badge { width: 20px; height: 20px; font-size: 11px; }
+    &__dots { display: none; } /* en mobile se siente más aireado sin los puntos */
+  }
+
+  @media (max-width: 480px) {
+    &__wrap { justify-content: center; }
+    &__item { gap: 6px; }
+    &__label { font-size: 12px; }
+    padding: 8px 8px;
+  }
+}

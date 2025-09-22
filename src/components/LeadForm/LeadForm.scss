@@ -1,0 +1,90 @@
+@use '../../styles/_tokens.scss' as *;
+
+$h: 52px;      // altura uniforme
+$pad-x: 36px;  // padding lateral
+
+.lead-form {
+  background: transparent;
+  display: flex;
+  padding: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__combo {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    background: transparent;
+    height: $h;
+  }
+
+  &__select {
+    width: 120px;
+    border: none;
+    border-right: 1px solid #ccc;
+    padding: 0 $pad-x;
+    font-size: 14px;
+    background: transparent;
+    appearance: none;
+  }
+
+  &__input {
+    width: 100%;
+    height: $h;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 0 $pad-x;
+    font-size: 14px;
+    background: transparent;
+
+    &::placeholder {
+      color: $muted;
+    }
+  }
+
+  &__input--doc {
+    border: none;
+    border-radius: 0;
+  }
+
+  &__input--full {
+    display: block;
+    width: 100%;
+    background: transparent;
+  }
+
+  &__error {
+    color: #b91c1c;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  &__check {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 4px 0;
+    font-size: 14px;
+    background: transparent;
+  }
+
+  &__terms {
+    display: inline-block;
+    font-size: 12px;
+    text-decoration: underline;
+    margin: 6px 0;
+    color: inherit;
+  }
+
+  &__submit {
+    width: 50%;
+    padding: 14px;
+    border-radius: 999px;
+    background: $brand;
+    color: white;
+    font-weight: 800;
+    border: 0;
+  }
+}

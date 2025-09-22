@@ -1,0 +1,19 @@
+@use './_tokens.scss' as *;
+
+@mixin respond($break) {
+  @if $break == sm { @media (max-width: $break-sm) { @content; } }
+  @if $break == md { @media (max-width: $break-md) { @content; } }
+  @if $break == lg { @media (max-width: $break-lg) { @content; } }
+}
+
+@mixin grid($cols, $gap: 24px) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: $gap;
+}
+
+@mixin container {
+  max-width: $container;
+  margin: 0 auto;
+  padding: 24px;
+}

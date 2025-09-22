@@ -1,0 +1,11 @@
+
+@use '../../styles/_tokens.scss' as *;
+.footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem; background-color: black; font-size: 0.9rem; 
+  &__inner {  padding: 14px; 
+     margin-left: auto; color: white}
+  &__logo img {
+    height: 52px;
+  }
+}

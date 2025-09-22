@@ -1,0 +1,229 @@
+@use '../styles/_tokens.scss' as *;
+@use '../styles/_mixins.scss' as *;
+
+$pad-x: 36px; // 👈 mismo valor que usamos en LeadForm.scss
+$control-border: 1px; 
+.hero {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.16) 0%,
+    rgba(59, 130, 246, 0.1) 45%,
+    rgba(16, 185, 129, 0.12) 100%
+  );
+  padding: 32px 0 48px;
+&__container {
+    max-width: $container;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  &__media {
+    border-radius: 28px;
+    min-height: 380px;
+    box-shadow: $shadow-soft;
+    overflow: hidden;
+  }
+
+  &__media img {
+    width: 100%;
+    display: block;
+    border-radius: 28px;
+    box-shadow: $shadow-soft;
+  }
+
+  &__content { max-width: 520px; }
+ &__content {
+    /* truco: empujamos todo el bloque para que arranque alineado */
+    padding-left: $pad-x + $control-border; // 16 + 1 = 17px
+  }
+  /* ✅ Alinea los textos del hero con el texto de los inputs (16px + 1px = 17px) */
+ &__badge,
+  &__title,
+  &__desc {
+    /* quitamos cualquier padding previo */
+    padding-left: 0;
+  }
+
+  &__badge {
+    display: inline-block;
+    background: linear-gradient(
+      90deg,
+      rgba(46, 208, 165, 0.456) 0%,
+      rgba(48, 163, 94, 0.423) 45%,
+      rgba(68, 233, 112, 0.363) 100%
+    );
+    color: #0f766e;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  &__title {
+    width: 100%;
+    margin: 14px 0;
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  &__desc {
+    color: black;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  @include respond(md) {
+    &__container { grid-template-columns: 1fr; }
+    &__media { order: -1; min-height: 260px; }
+  }
+}
+
+.plans {
+  /* ✅ la sección siempre puede crecer dentro de .main */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+
+
+  &__container {
+    max-width: $container;
+    margin: 0 auto;
+    padding: 24px $container-padding;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1; /* ✅ el container también crece */
+  }
+
+  /* CENTRADO cuando es intro */
+  &.is-intro &__container {
+    justify-content: center;
+    align-items: center;
+    max-width: 880px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* FLUJO NORMAL cuando ya eligieron (no intro) */
+  &:not(.is-intro) &__container {
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  &__back {
+    background: transparent;
+    border: 0;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #6366f1;
+    align-self: flex-start;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px;
+  }
+
+  &__subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin: 0 0 24px;
+  }
+
+  /* Paso 1: radios */
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    gap: 18px;
+    justify-content: center;
+    width: 100%;
+    max-width: 720px;
+    margin: 12px auto 0;
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;  /* 🔑 en tablet/phone se apilan */
+      max-width: 520px;
+    }
+    @media (max-width: 480px) {
+      gap: 12px;
+      max-width: 100%;
+      padding: 0 8px;
+    }
+  }
+
+  /* Paso 2: grilla de planes */
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+
+    @include respond(md){ grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @include respond(sm){ grid-template-columns: 1fr; gap: 12px; }
+  }
+}
+
+/* Tarjetas de selección */
+.plans-option {
+  position: relative;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(2,6,23,.08);
+  box-shadow: 0 8px 24px rgba(2,6,23,.08);
+  cursor: pointer;
+  
+
+  &__title { font-weight: 800; margin-bottom: 6px; }
+  &__desc  { color: #6b7280; font-size: 14px; }
+
+  &__dot {
+    position: absolute; top: 14px; right: 14px;
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid #c7cbe0; background: #fff;
+  }
+
+  &.is-checked {
+    outline: 2px solid #34d399;
+    .plans-option__dot { background: #34d399; border-color: #34d399; }
+  }
+  @media (max-width: 480px) {
+    padding: 16px;
+    grid-template-columns: auto 1fr;
+    &__dot { order: -1; } /* el dot queda arriba a la derecha si lo prefieres */
+    &__desc { font-size: 13px; }
+  }
+}
+.summary {
+  &__container { max-width: $container; margin: 0 auto; padding: 24px $container-padding; }
+  &__title { font-size: clamp(28px, 4vw, 36px); margin: 16px 0 24px; }
+
+  &__card {
+    background: #fff;
+    border-radius: $radius;
+    box-shadow: $shadow-card;
+    padding: 24px;
+    max-width: 80%;
+  }
+
+  &__mini { display:block; font-size: 11px; color: $muted; font-weight: 700; letter-spacing: .02em; }
+  &__name { margin: 6px 0 0; font-size: 18px; font-weight: 800; color: #0f172a; }
+
+  &__divider { border: 0; border-top: 1px solid #eef2f7; margin: 16px 0; }
+
+  &__row { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+  &__label { font-weight: 700; margin-bottom: 6px; }
+  &__line { color: #374151; margin: 2px 0; }
+}

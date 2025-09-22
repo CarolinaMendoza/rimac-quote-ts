@@ -1,0 +1,29 @@
+
+@use '../../styles/_tokens.scss' as *;
+
+.header {
+  --header-h: 64px; 
+  height: var(--header-h);
+  background:whitesmoke;
+   color: black; display: flex; position: sticky; top: 0; z-index: 10;align-items: center; justify-content: space-between;;
+  padding: 1rem 2rem;;
+  &__bar {
+    max-width: $container; margin:0 auto; padding: 10px $container-padding;
+    display:flex; align-items:center;
+  }
+ &__logo img {
+    height: 32px;
+  }
+   &__tagline {
+    font-size: 0.6rem;
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; // espacio entre textos
+    font-weight: bold;
+  }
+   &__phone {
+    font-weight: bold;
+  }
+}
